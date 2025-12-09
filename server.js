@@ -1,22 +1,37 @@
 /**
- * Calendly OAuth & Event Scheduling Demo – Fastify server
+ * Calendly OAuth & Event Scheduling Demo - Fastify server
  */
 
+// --------------------------------------------------
+// Signal + crash logging (to debug Replit shutdowns)
+// --------------------------------------------------
+process.on("SIGTERM", () => {
+  console.log("[Process] Got SIGTERM, environment is terminating the app");
+});
+
+process.on("SIGINT", () => {
+  console.log("[Process] Got SIGINT (Ctrl+C or manual stop)");
+});
+
+process.on("uncaughtException", (err) => {
+  console.error("[Process] Uncaught exception:", err);
+});
+
+process.on("unhandledRejection", (reason, promise) => {
+  console.error("[Process] Unhandled promise rejection:", reason);
+});
+
+// --------------------------------------------------
+// Imports and basic setup
+// --------------------------------------------------
 const path = require("path");
-const fetch = (...args) => import("node-fetch").then(({ default: f }) => f(...args));
+const fetch = (...args) =>
+  import("node-fetch").then(({ default: f }) => f(...args));
 const fastify = require("fastify")({ logger: false });
 const handlebars = require("handlebars");
 
 // In-memory token store (Replace with a persistent store in production)
 let storedToken = null;
-
-// -------------------------------------------------------
-
-
-// existing imports
-const fastify = require('fastify')({ logger: true });
-const fetch = require('node-fetch');
-// etc...
 
 /* --------------------------------------------------
    Static Assets, Views, and Form Handling
@@ -25,7 +40,9 @@ fastify.register(require("@fastify/static"), {
   root: path.join(__dirname, "public"),
   prefix: "/",
 });
+
 fastify.register(require("@fastify/formbody"));
+
 fastify.register(require("@fastify/view"), {
   engine: { handlebars },
 });
@@ -37,6 +54,7 @@ const seo = require("./src/seo.json");
 if (seo.url === "glitch-default") {
   seo.url = `https://${process.env.PROJECT_DOMAIN}.glitch.me`;
 }
+
 fastify.get("/", (req, reply) => {
   const params = { seo };
   return reply.view("/src/pages/index.hbs", params);
@@ -49,9 +67,11 @@ fastify.get("/auth", (req, reply) => {
   const authorizeUrl = `https://auth.calendly.com/oauth/authorize?response_type=code&client_id=${process.env.CLIENT_ID}&redirect_uri=${process.env.REDIRECT_URI}`;
   reply.redirect(authorizeUrl);
 });
+
 async function handleOAuthCallback(req, reply) {
   const { code } = req.query;
   console.log("[OAuth] callback hit, code:", code);
+
   try {
     const res = await fetch("https://auth.calendly.com/oauth/token", {
       method: "POST",
@@ -64,16 +84,22 @@ async function handleOAuthCallback(req, reply) {
         redirect_uri: process.env.REDIRECT_URI,
       }),
     });
+
     const data = await res.json();
-    if (!res.ok) throw new Error(JSON.stringify(data));
+    if (!res.ok) {
+      throw new Error(JSON.stringify(data));
+    }
+
     // Store the OAuth access token for subsequent API calls
     storedToken = data.access_token;
+    console.log("[OAuth] token stored successfully");
     reply.redirect("/dashboard.html");
   } catch (err) {
     console.error("[OAuth] token exchange failed:", err);
     reply.status(500).send({ error: "Token exchange failed" });
   }
 }
+
 fastify.get("/callback", handleOAuthCallback);
 fastify.get("/oauth/callback", handleOAuthCallback);
 
@@ -86,16 +112,20 @@ fastify.get("/me-from-store", async (req, reply) => {
   if (!storedToken) {
     return reply.status(401).send({ error: "No token stored yet" });
   }
+
   const res = await fetch("https://api.calendly.com/users/me", {
     headers: { Authorization: `Bearer ${storedToken}` },
   });
+
   reply.send(await res.json());
 });
 
-// ✅ UPDATED: List event types with user, organization, and active=true
+// List event types with user, organization, and active=true
 fastify.get("/list-event-types", async (req, reply) => {
   try {
-    if (!storedToken) return reply.status(401).send({ error: "Missing token" });
+    if (!storedToken) {
+      return reply.status(401).send({ error: "Missing token" });
+    }
 
     const userRes = await fetch("https://api.calendly.com/users/me", {
       headers: { Authorization: `Bearer ${storedToken}` },
@@ -103,7 +133,9 @@ fastify.get("/list-event-types", async (req, reply) => {
 
     const userData = await userRes.json();
     if (!userRes.ok || !userData.resource) {
-      return reply.status(userRes.status).send({ error: "Failed to fetch user info" });
+      return reply
+        .status(userRes.status)
+        .send({ error: "Failed to fetch user info" });
     }
 
     const userUri = userData.resource.uri;
@@ -120,6 +152,7 @@ fastify.get("/list-event-types", async (req, reply) => {
       headers: { Authorization: `Bearer ${storedToken}` },
     });
     const etData = await etRes.json();
+
     reply.code(etRes.status).send(etData);
   } catch (err) {
     console.error("[List Event Types] error:", err);
@@ -130,7 +163,10 @@ fastify.get("/list-event-types", async (req, reply) => {
 // Create a new event type
 fastify.post("/create-event-type", async (req, reply) => {
   try {
-    if (!storedToken) return reply.status(401).send({ error: "Missing token" });
+    if (!storedToken) {
+      return reply.status(401).send({ error: "Missing token" });
+    }
+
     const response = await fetch("https://api.calendly.com/event_types", {
       method: "POST",
       headers: {
@@ -139,6 +175,7 @@ fastify.post("/create-event-type", async (req, reply) => {
       },
       body: JSON.stringify(req.body),
     });
+
     const data = await response.json();
     reply.code(response.status).send(data);
   } catch (err) {
@@ -150,15 +187,22 @@ fastify.post("/create-event-type", async (req, reply) => {
 // Update an existing event type (by UUID)
 fastify.patch("/update-event-type/:uuid", async (req, reply) => {
   try {
-    if (!storedToken) return reply.status(401).send({ error: "Missing token" });
-    const response = await fetch(`https://api.calendly.com/event_types/${req.params.uuid}`, {
-      method: "PATCH",
-      headers: {
-        Authorization: `Bearer ${storedToken}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(req.body),
-    });
+    if (!storedToken) {
+      return reply.status(401).send({ error: "Missing token" });
+    }
+
+    const response = await fetch(
+      `https://api.calendly.com/event_types/${req.params.uuid}`,
+      {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${storedToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(req.body),
+      }
+    );
+
     const data = await response.json();
     reply.code(response.status).send(data);
   } catch (err) {
@@ -167,18 +211,25 @@ fastify.patch("/update-event-type/:uuid", async (req, reply) => {
   }
 });
 
-// Update event availability settings (PATCH to event_type_available_times)
+// Update event availability settings
 fastify.patch("/update-event-availability", async (req, reply) => {
   try {
-    if (!storedToken) return reply.status(401).send({ error: "Missing token" });
-    const response = await fetch("https://api.calendly.com/event_type_available_times", {
-      method: "PATCH",
-      headers: {
-        Authorization: `Bearer ${storedToken}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(req.body),
-    });
+    if (!storedToken) {
+      return reply.status(401).send({ error: "Missing token" });
+    }
+
+    const response = await fetch(
+      "https://api.calendly.com/event_type_available_times",
+      {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${storedToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(req.body),
+      }
+    );
+
     const data = await response.json();
     reply.code(response.status).send(data);
   } catch (err) {
@@ -190,14 +241,23 @@ fastify.patch("/update-event-availability", async (req, reply) => {
 // Fetch connected locations (e.g., Zoom conference details) for the user
 fastify.get("/locations", async (req, reply) => {
   try {
-    if (!storedToken) return reply.status(401).send({ error: "Missing token" });
+    if (!storedToken) {
+      return reply.status(401).send({ error: "Missing token" });
+    }
+
     const userUri = req.query.user;
-    const res = await fetch(`https://api.calendly.com/locations?user=${encodeURIComponent(userUri)}`, {
-      headers: {
-        Authorization: `Bearer ${storedToken}`,
-        "Content-Type": "application/json",
-      },
-    });
+    const res = await fetch(
+      `https://api.calendly.com/locations?user=${encodeURIComponent(
+        userUri
+      )}`,
+      {
+        headers: {
+          Authorization: `Bearer ${storedToken}`,
+          "Content-Type": "application/json",
+        },
+      }
+    );
+
     const data = await res.json();
     reply.code(res.status).send(data);
   } catch (err) {
@@ -209,24 +269,42 @@ fastify.get("/locations", async (req, reply) => {
 // List available time slots for a given event type (7-day window)
 fastify.get("/available-times", async (req, reply) => {
   try {
-    if (!storedToken) return reply.status(401).send({ error: "Missing token" });
+    if (!storedToken) {
+      return reply.status(401).send({ error: "Missing token" });
+    }
+
     const eventTypeUri = req.query.event_type;
     if (!eventTypeUri) {
-      return reply.status(400).send({ error: "Missing required event_type parameter" });
+      return reply
+        .status(400)
+        .send({ error: "Missing required event_type parameter" });
     }
+
     let start = req.query.start_time;
     let end = req.query.end_time;
-    if (!start) start = new Date().toISOString();
+
+    if (!start) {
+      start = new Date().toISOString();
+    }
+
     if (!end) {
       const endDate = new Date();
       endDate.setDate(endDate.getDate() + 7);
       end = endDate.toISOString();
     }
-    const params = new URLSearchParams({ event_type: eventTypeUri, start_time: start, end_time: end });
+
+    const params = new URLSearchParams({
+      event_type: eventTypeUri,
+      start_time: start,
+      end_time: end,
+    });
+
     const apiUrl = `https://api.calendly.com/event_type_available_times?${params.toString()}`;
+
     const atRes = await fetch(apiUrl, {
       headers: { Authorization: `Bearer ${storedToken}` },
     });
+
     const atData = await atRes.json();
     reply.code(atRes.status).send(atData);
   } catch (err) {
@@ -240,10 +318,16 @@ fastify.post("/api/schedule-event", async (req, reply) => {
   if (!storedToken) {
     return reply.status(401).send({ error: "No token stored yet" });
   }
+
   try {
-    if (req.body && req.body.invitee && req.body.invitee.text_reminder_number === "") {
+    if (
+      req.body &&
+      req.body.invitee &&
+      req.body.invitee.text_reminder_number === ""
+    ) {
       req.body.invitee.text_reminder_number = null;
     }
+
     const response = await fetch("https://api.calendly.com/invitees", {
       method: "POST",
       headers: {
@@ -252,6 +336,7 @@ fastify.post("/api/schedule-event", async (req, reply) => {
       },
       body: JSON.stringify(req.body),
     });
+
     const data = await response.json();
     reply.code(response.status).send(data);
   } catch (err) {
@@ -260,19 +345,24 @@ fastify.post("/api/schedule-event", async (req, reply) => {
   }
 });
 
-// ✅ Create a webhook subscription (used by webhook.html)
+// Create a webhook subscription (used by webhook.html)
 fastify.post("/create-webhook-subscription", async (req, reply) => {
   try {
-    if (!storedToken) return reply.status(401).send({ error: "Missing token" });
+    if (!storedToken) {
+      return reply.status(401).send({ error: "Missing token" });
+    }
 
-    const response = await fetch("https://api.calendly.com/webhook_subscriptions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${storedToken}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(req.body),
-    });
+    const response = await fetch(
+      "https://api.calendly.com/webhook_subscriptions",
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${storedToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(req.body),
+      }
+    );
 
     const data = await response.json();
     reply.code(response.status).send(data);
@@ -286,9 +376,10 @@ fastify.post("/create-webhook-subscription", async (req, reply) => {
    Start Server
 -------------------------------------------------- */
 const PORT = process.env.PORT || 3000;
+
 fastify.listen({ port: PORT, host: "0.0.0.0" }, (err, address) => {
   if (err) {
-    console.error(err);
+    console.error("[Fastify] Failed to start:", err);
     process.exit(1);
   }
   console.log(`✅ Server listening on ${address}`);
