@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Create Calendly Webhook</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; background: #f7f8fb; color: #222; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; background: #fff; border-bottom: 1px solid #eceff3; }
+    header .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+    header .brand img { width: 22px; height: 22px; }
+    main { max-width: 820px; margin: 30px auto; padding: 0 16px; }
+    .card { background: #fff; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,.04); padding: 22px; }
+    .row { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+    label { font-size: 14px; color: #333; }
+    .req::after { content: " *"; color: #e23; }
+    input[type="text"], input[type="url"], select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid #d9dee7; border-radius: 8px; background: #fff; font-size: 14px;
+    }
+    input[readonly] { background: #f4f6fa; color: #555; }
+    .hint { color: #667085; font-size: 12px; }
+    .events { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px 18px; }
+    .actions { display: flex; gap: 12px; align-items: center; }
+    button.primary {
+      background: #1a73e8; color: #fff; border: none; border-radius: 10px; padding: 12px 16px; font-weight: 600; cursor: pointer;
+    }
+    button.primary:disabled { opacity: .5; cursor: not-allowed; }
+    a.button-link { text-decoration: none; display: inline-block; padding: 10px 14px; border-radius: 8px; border: 1px solid #c9cfda; background: #fff; color: #1a1a1a; }
+    pre.output { background: #0b1021; color: #e6edf3; padding: 14px; border-radius: 10px; overflow: auto; font-size: 12.5px; }
+    .inline { display: flex; gap: 12px; }
+    .inline > .row { flex: 1; margin-bottom: 0; }
+    .divider { height: 1px; background: #eef1f6; margin: 18px 0; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img alt="Logo" src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg">
+      <span>Calendly Dev Tools</span>
+    </div>
+    <nav class="actions">
+      <a class="button-link" href="/dashboard.html">← Back to Dashboard</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2 style="margin-top:0">Create Webhook Subscription</h2>
+      <p class="hint" id="me-hint">Fetching your Calendly user & organization…</p>
+
+      <!-- Webhook Form -->
+      <form id="webhook-form" novalidate>
+        <!-- Callback URL -->
+        <div class="row">
+          <label for="callback-url" class="req">Callback URL</label>
+          <input id="callback-url" type="url" placeholder="https://example.com/webhooks/calendly" required />
+          <div class="hint">We will POST events to this URL.</div>
+        </div>
+
+        <!-- Scope -->
+        <div class="row">
+          <label for="scope" class="req">Scope</label>
+          <select id="scope" required>
+            <option value="user" selected>User</option>
+            <option value="organization">Organization</option>
+            <option value="group">Group</option>
+          </select>
+          <div class="hint">Choose whether this subscription is tied to a user, organization, or group.</div>
+        </div>
+
+        <!-- User / Organization (auto-filled from /me) -->
+        <div class="inline">
+          <div class="row">
+            <label for="user-uri">User</label>
+            <input id="user-uri" type="text" readonly />
+            <div class="hint">Auto-filled from <code>/me-from-store</code>. Included when scope is “user”.</div>
+          </div>
+          <div class="row">
+            <label for="org-uri" class="req">Organization</label>
+            <input id="org-uri" type="text" readonly />
+            <div class="hint">Always required by Calendly.</div>
+          </div>
+        </div>
+
+        <!-- Group URI (only when scope = group) -->
+        <div class="row" id="group-row" style="display:none">
+          <label for="group-uri" class="req">Group</label>
+          <input id="group-uri" type="text" placeholder="https://api.calendly.com/groups/XXXXXXXXXXXXXXX" />
+          <div class="hint">Provide a Group URI when using “group” scope.</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Events -->
+        <div class="row">
+          <span class="req">Events</span>
+          <div class="events" id="events-boxes">
+            <label><input type="checkbox" value="invitee.created" /> Invitee created</label>
+            <label><input type="checkbox" value="invitee.canceled" /> Invitee canceled</label>
+            <label><input type="checkbox" value="invitee_no_show.created" /> No show created</label>
+            <label><input type="checkbox" value="invitee_no_show.deleted" /> No show deleted</label>
+            <label><input type="checkbox" value="routing_form_submission.created" /> Routing form submission</label>
+          </div>
+          <div class="hint">Pick one or more events to subscribe to.</div>
+        </div>
+
+        <!-- Signing key -->
+        <div class="row">
+          <label for="signing-key">Signing key (optional)</label>
+          <input id="signing-key" type="text" placeholder="e.g. 1d3b42bad545429797fef3776f6e0e57" />
+          <div class="hint">Shared secret for verifying webhook signatures.</div>
+        </div>
+
+        <!-- Actions -->
+        <div class="actions">
+          <button id="create-btn" class="primary" type="submit" disabled>Create Webhook</button>
+          <span class="hint" id="status-hint"></span>
+        </div>
+      </form>
+
+      <div class="divider"></div>
+
+      <!-- Result -->
+      <div class="row">
+        <label>Result</label>
+        <pre class="output" id="result" aria-live="polite">{ }</pre>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // State
+    let userUri = null;
+    let orgUri = null;
+
+    const $ = (id) => document.getElementById(id);
+    const resultEl = $('result');
+    const createBtn = $('create-btn');
+
+    // Enable/disable button based on minimal validation
+    function validateForm() {
+      const urlFilled = $('callback-url').value.trim().length > 0;
+      const eventsChecked = Array.from(document.querySelectorAll('#events-boxes input[type="checkbox"]'))
+        .some(cb => cb.checked);
+      const scope = $('scope').value;
+      const groupOk = (scope !== 'group') || $('group-uri').value.trim().length > 0;
+
+      createBtn.disabled = !(urlFilled && eventsChecked && orgUri && groupOk);
+    }
+
+    // Fetch user/org from our backend store
+    async function loadMe() {
+      try {
+        const res = await fetch('/me-from-store');
+        if (!res.ok) throw new Error('Not authenticated with Calendly');
+        const data = await res.json();
+
+        userUri = data?.resource?.uri || null;
+        orgUri  = data?.resource?.current_organization || null;
+
+        $('user-uri').value = userUri || '';
+        $('org-uri').value  = orgUri  || '';
+
+        $('me-hint').textContent = userUri && orgUri
+          ? 'Loaded your Calendly user and organization.'
+          : 'Could not resolve user/organization from /me.';
+      } catch (e) {
+        $('me-hint').textContent = 'Failed to load /me. Please authenticate first.';
+      } finally {
+        validateForm();
+      }
+    }
+
+    // Scope toggling
+    $('scope').addEventListener('change', () => {
+      const scope = $('scope').value;
+      $('group-row').style.display = scope === 'group' ? '' : 'none';
+      validateForm();
+    });
+
+    // Live validation
+    ['callback-url','group-uri','signing-key'].forEach(id => {
+      $(id).addEventListener('input', validateForm);
+    });
+    document.querySelectorAll('#events-boxes input[type="checkbox"]').forEach(cb => {
+      cb.addEventListener('change', validateForm);
+    });
+
+    // Submit handler -> calls backend to create webhook subscription
+    $('webhook-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      resultEl.textContent = 'Submitting…';
+      $('status-hint').textContent = '';
+
+      const scope = $('scope').value;
+      const selectedEvents = Array.from(
+        document.querySelectorAll('#events-boxes input[type="checkbox"]:checked')
+      ).map(cb => cb.value);
+
+      const payload = {
+        url: $('callback-url').value.trim(),
+        events: selectedEvents,
+        organization: orgUri,
+        scope: scope
+      };
+
+      if (scope === 'user' && userUri) payload.user = userUri;
+      if (scope === 'group') payload.group = $('group-uri').value.trim();
+      const signingKey = $('signing-key').value.trim();
+      if (signingKey) payload.signing_key = signingKey;
+
+      try {
+        // This is a backend route you’ll implement to proxy to Calendly:
+        // POST https://api.calendly.com/webhook_subscriptions
+        const res = await fetch('/create-webhook-subscription', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        resultEl.textContent = JSON.stringify(data, null, 2);
+
+        if (!res.ok) {
+          $('status-hint').textContent = 'Error creating webhook (see response).';
+        } else {
+          $('status-hint').textContent = 'Webhook created.';
+          // Optionally clear selections
+          // document.querySelectorAll('#events-boxes input[type="checkbox"]').forEach(cb => cb.checked = false);
+          // validateForm();
+        }
+      } catch (err) {
+        resultEl.textContent = JSON.stringify({ error: err.message }, null, 2);
+        $('status-hint').textContent = 'Network error.';
+      }
+    });
+
+    // Init
+    loadMe();
+  </script>
+</body>
+</html>

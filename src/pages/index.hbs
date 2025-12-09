@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="https://calendly.com/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{{seo.title}}</title>
+
+    <!-- Basic SEO tags (kept from original) -->
+    <link rel="canonical" href="{{seo.url}}">
+    <meta name="description"        content="{{seo.description}}">
+    <meta property="og:title"       content="{{seo.title}}">
+    <meta property="og:type"        content="article">
+    <meta property="og:url"         content="{{seo.url}}">
+    <meta property="og:description" content="{{seo.description}}">
+    <meta property="og:image"       content="{{seo.image}}">
+    <meta name="twitter:card"       content="summary" />
+
+    <!-- Calendly-inspired stylesheet -->
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+
+  <body class="cal-root">
+
+    <!-- =========  HERO  ========= -->
+    <header class="hero">
+      <div class="hero__inner">
+        <img src="https://marketing-assets.calendly.com/media/logo.svg"
+           alt="Calendly logo"
+           style="height: 40px;"
+           class="hero__logo" />
+
+        <h1 class="hero__headline">
+          OAuth Demo&nbsp;<span class="hero__headline--sub">for Developers</span>
+        </h1>
+
+        <p class="hero__subcopy">
+          Authorize with Calendly to explore our Event&nbsp;Type API <br />
+          and see a live, working example written in&nbsp;Node + Fastify.
+        </p>
+
+        <a href="/auth" class="btn btn--primary">
+          <svg class="btn__icon" viewBox="0 0 24 24">
+            <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Connect with Calendly
+        </a>
+      </div>
+    </header>
+
+    <!-- =========  HOW-IT-WORKS SECTION  ========= -->
+    <section class="steps">
+      <h2 class="steps__title">What happens next?</h2>
+      <div class="steps__grid">
+
+        <div class="step">
+          <span class="step__badge">1</span>
+          <h3 class="step__label">Authorize</h3>
+          <p class="step__copy">
+            We redirect you to Calendly’s secure OAuth screen.<br/>
+            Approve access to continue.
+          </p>
+        </div>
+
+        <div class="step">
+          <span class="step__badge">2</span>
+          <h3 class="step__label">Callback</h3>
+          <p class="step__copy">
+            Calendly sends us an <code>authorization_code</code>.<br/>
+            We exchange it for an access&nbsp;token.
+          </p>
+        </div>
+
+        <div class="step">
+          <span class="step__badge">3</span>
+          <h3 class="step__label">Dashboard</h3>
+          <p class="step__copy">
+            You’re taken to a demo dashboard<br/>
+            where you can list, create &amp; update Event Types.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========  FOOTER  ========= -->
+    <footer class="footer">
+      <small class="footer__copy">
+        Built by Calendly Developer Support • View source on
+        <a href="https://github.com/Smithaustincalendly/developer-support/tree/Event-Type-Onboarding-and-Management-API" target="_blank">
+          GitHub ↗
+        </a>
+      </small>
+    </footer>
+
+  </body>
+</html>

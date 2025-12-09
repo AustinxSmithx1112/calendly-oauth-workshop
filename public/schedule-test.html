@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Schedule a New Event</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2em; }
+    label { display: block; margin-top: 1em; }
+    input, select, textarea { width: 100%; padding: 0.5em; margin-top: 0.25em; }
+    #scheduleBtn { margin-top: 1.5em; padding: 0.5em 1em; }
+    #status { margin-top: 1em; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Schedule a New Event</h1>
+  <div id="status">Loading event types...</div>
+
+  <!-- Timezone input -->
+  <label for="timezone">Select Your Time Zone:
+    <input type="text" id="timezone" value="America/New_York" required />
+  </label>
+
+  <!-- Event Type selector -->
+  <label for="eventType">Select Event Type:</label>
+  <select id="eventType">
+    <option value="">Loading...</option>
+  </select>
+
+  <!-- Manual datetime input -->
+  <label for="manualTime">Select Meeting Time (your time zone):</label>
+  <input type="datetime-local" id="manualTime" required />
+
+  <!-- Invitee details -->
+  <form id="scheduleForm">
+    <label for="firstName">First Name:
+      <input type="text" id="firstName" required />
+    </label>
+    <label for="lastName">Last Name:
+      <input type="text" id="lastName" required />
+    </label>
+    <label for="email">Email:
+      <input type="email" id="email" required />
+    </label>
+    <label for="textNumber">Mobile Number for Text Reminder (optional):
+      <input type="tel" id="textNumber" placeholder="+1 888-888-8888" />
+    </label>
+    <label for="answer">Please share anything that will help prepare for our meeting:
+      <textarea id="answer" rows="3"></textarea>
+    </label>
+    <button type="submit" id="scheduleBtn">Schedule Event</button>
+  </form>
+
+  <script>
+    const eventTypeSelect = document.getElementById("eventType");
+    const timezoneInput = document.getElementById("timezone");
+    const statusDiv = document.getElementById("status");
+
+    // Load event types
+    async function loadEventTypes() {
+      try {
+        const res = await fetch("/list-event-types");
+        const data = await res.json();
+        if (!res.ok || !data.collection) throw new Error("No event types found");
+
+        eventTypeSelect.innerHTML = "";
+        data.collection.forEach(et => {
+          const opt = document.createElement("option");
+          opt.value = et.uri;
+          opt.textContent = et.name;
+          eventTypeSelect.appendChild(opt);
+        });
+
+        statusDiv.textContent = "Select an event type and time to schedule.";
+      } catch (err) {
+        console.error(err);
+        statusDiv.textContent = "Error loading event types.";
+      }
+    }
+
+    // Convert local datetime to UTC ISO string
+    function convertToUTC(localDateTimeStr, timeZone) {
+      if (!localDateTimeStr || !timeZone) return null;
+
+      const localDate = new Date(localDateTimeStr);
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone,
+        hourCycle: "h23",
+        year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit"
+      }).formatToParts(localDate).reduce((acc, part) => {
+        if (part.type !== "literal") acc[part.type] = part.value;
+        return acc;
+      }, {});
+
+      const dateInTZ = new Date(`${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}:00`);
+      const utcDate = new Date(dateInTZ.getTime() + (dateInTZ.getTimezoneOffset() * 60000));
+      return utcDate.toISOString();
+    }
+
+    document.getElementById("scheduleForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const localDateTime = document.getElementById("manualTime").value;
+      const timeZone = timezoneInput.value;
+      const utcTime = convertToUTC(localDateTime, timeZone);
+
+      const payload = {
+        event_type: eventTypeSelect.value,
+        start_time: utcTime,
+        invitee: {
+          name: `${firstName.value} ${lastName.value}`,
+          first_name: firstName.value,
+          last_name: lastName.value,
+          email: email.value,
+          timezone: timeZone,
+          text_reminder_number: textNumber.value || null
+        },
+        location: { kind: "zoom_conference" },
+        questions_and_answers: [
+          {
+            question: "Please share anything that will help prepare for our meeting.",
+            answer: answer.value || "",
+            position: 0
+          }
+        ],
+        tracking: {
+          utm_campaign: "campaign",
+          utm_source: "source",
+          utm_medium: "medium",
+          utm_content: "content",
+          utm_term: "term",
+          salesforce_uuid: "123456"
+        }
+      };
+
+      try {
+        statusDiv.textContent = "Submitting...";
+        const res = await fetch("/api/schedule-event", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.status === 201) {
+          statusDiv.textContent = "✅ Event scheduled successfully!";
+          document.getElementById("scheduleForm").reset();
+        } else {
+          console.error(data);
+          statusDiv.textContent = "❌ Failed to schedule: " + (data.message || "unknown error");
+        }
+      } catch (err) {
+        console.error(err);
+        statusDiv.textContent = "❌ An error occurred while scheduling.";
+      }
+    });
+
+    // Initialize
+    loadEventTypes();
+  </script>
+</body>
+</html>
