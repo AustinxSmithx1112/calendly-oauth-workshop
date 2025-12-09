@@ -10,6 +10,30 @@ const handlebars = require("handlebars");
 // In-memory token store (Replace with a persistent store in production)
 let storedToken = null;
 
+// ---- Signal + Crash Logging (PASTE THIS AT THE TOP) ----
+process.on('SIGTERM', () => {
+  console.log('Got SIGTERM, process is being terminated by the environment...');
+});
+
+process.on('SIGINT', () => {
+  console.log('Got SIGINT (Ctrl+C), process manually interrupted...');
+});
+
+process.on('uncaughtException', (err) => {
+  console.error('Uncaught exception:', err);
+});
+
+process.on('unhandledRejection', (reason, promise) => {
+  console.error('Unhandled promise rejection:', reason);
+});
+// -------------------------------------------------------
+
+
+// existing imports
+const fastify = require('fastify')({ logger: true });
+const fetch = require('node-fetch');
+// etc...
+
 /* --------------------------------------------------
    Static Assets, Views, and Form Handling
 -------------------------------------------------- */
