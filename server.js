@@ -4,11 +4,20 @@
 
 const path = require("path");
 const fetch = (...args) => import("node-fetch").then(({ default: f }) => f(...args));
-const fastify = require("fastify")({ logger: false });
+const fastify = require("fastify")({ logger: true });
 const handlebars = require("handlebars");
 
 // In-memory token store (Replace with a persistent store in production)
 let storedToken = null;
+
+// Global crash logging
+process.on("uncaughtException", (err) => {
+  console.error("[FATAL] Uncaught exception:", err);
+});
+
+process.on("unhandledRejection", (reason, promise) => {
+  console.error("[FATAL] Unhandled rejection:", { reason, promise });
+});
 
 /* --------------------------------------------------
    Static Assets, Views, and Form Handling
