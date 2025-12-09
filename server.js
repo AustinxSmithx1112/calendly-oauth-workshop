@@ -2,6 +2,23 @@
  * Calendly OAuth & Event Scheduling Demo – Fastify server
  */
 
+// Basic process-level logging to see why the app stops
+process.on("SIGTERM", () => {
+  console.log("[Process] Got SIGTERM, environment is terminating the app");
+});
+
+process.on("SIGINT", () => {
+  console.log("[Process] Got SIGINT (manual stop or Ctrl+C)");
+});
+
+process.on("uncaughtException", (err) => {
+  console.error("[Process] Uncaught exception:", err);
+});
+
+process.on("unhandledRejection", (reason, promise) => {
+  console.error("[Process] Unhandled promise rejection:", reason);
+});
+
 const path = require("path");
 const fetch = (...args) => import("node-fetch").then(({ default: f }) => f(...args));
 const fastify = require("fastify")({ logger: false });
@@ -9,13 +26,6 @@ const handlebars = require("handlebars");
 
 // In-memory token store (Replace with a persistent store in production)
 let storedToken = null;
-
-// -------------------------------------------------------
-
-// existing imports
-const fastify = require('fastify')({ logger: true });
-const fetch = require('node-fetch');
-// etc...
 
 /* --------------------------------------------------
    Static Assets, Views, and Form Handling
