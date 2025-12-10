@@ -19,6 +19,31 @@ process.on("unhandledRejection", (reason, promise) => {
   console.error("[FATAL] Unhandled rejection:", { reason, promise });
 });
 
+// Graceful shutdown handling
+process.on("SIGTERM", async () => {
+  console.log("[SHUTDOWN] Received SIGTERM signal, shutting down gracefully...");
+  try {
+    await fastify.close();
+    console.log("[SHUTDOWN] Server closed successfully");
+    process.exit(0);
+  } catch (err) {
+    console.error("[SHUTDOWN] Error during shutdown:", err);
+    process.exit(1);
+  }
+});
+
+process.on("SIGINT", async () => {
+  console.log("[SHUTDOWN] Received SIGINT signal, shutting down gracefully...");
+  try {
+    await fastify.close();
+    console.log("[SHUTDOWN] Server closed successfully");
+    process.exit(0);
+  } catch (err) {
+    console.error("[SHUTDOWN] Error during shutdown:", err);
+    process.exit(1);
+  }
+});
+
 /* --------------------------------------------------
    Static Assets, Views, and Form Handling
 -------------------------------------------------- */
@@ -82,15 +107,25 @@ fastify.get("/oauth/callback", handleOAuthCallback);
    Calendly API Routes
 -------------------------------------------------- */
 
+// Health check endpoint for monitoring
+fastify.get("/health", async (req, reply) => {
+  reply.send({ status: "ok", timestamp: new Date().toISOString() });
+});
+
 // Get current user info using the stored token
 fastify.get("/me-from-store", async (req, reply) => {
-  if (!storedToken) {
-    return reply.status(401).send({ error: "No token stored yet" });
+  try {
+    if (!storedToken) {
+      return reply.status(401).send({ error: "No token stored yet" });
+    }
+    const res = await fetch("https://api.calendly.com/users/me", {
+      headers: { Authorization: `Bearer ${storedToken}` },
+    });
+    reply.send(await res.json());
+  } catch (err) {
+    console.error("[Me From Store] error:", err);
+    reply.status(500).send({ error: "Failed to fetch user info" });
   }
-  const res = await fetch("https://api.calendly.com/users/me", {
-    headers: { Authorization: `Bearer ${storedToken}` },
-  });
-  reply.send(await res.json());
 });
 
 // ✅ UPDATED: List event types with user, organization, and active=true
@@ -286,7 +321,7 @@ fastify.post("/create-webhook-subscription", async (req, reply) => {
 /* --------------------------------------------------
    Start Server
 -------------------------------------------------- */
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 5000;
 fastify.listen({ port: PORT, host: "0.0.0.0" }, (err, address) => {
   if (err) {
     console.error(err);
