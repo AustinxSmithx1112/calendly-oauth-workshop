@@ -23,88 +23,80 @@
     <header class="nav">
       <div class="container nav__inner">
         <div class="brand">
-          <span class="brand__mark">&lt;/&gt;</span>
+          <span class="brand__badge">AS</span>
           <span class="brand__name">Austin Smith</span>
-          <span class="brand__meta">Developer Support • QA-focused</span>
+          <span class="brand__meta">Technical Portfolio</span>
         </div>
 
         <nav class="nav__links" aria-label="Primary navigation">
-          <a href="#projects">Projects</a>
           <a href="#about">About</a>
+          <a href="#links">Quick links</a>
+          <a href="#projects">Projects</a>
           <a href="#toolbox">Toolbox</a>
-          <a href="#links">Links</a>
         </nav>
       </div>
     </header>
 
     <main class="container">
-      <!-- Hero -->
-      <section class="hero">
+      <!-- ABOUT FIRST -->
+      <section class="hero" id="about">
         <div class="hero__left">
           <h1 class="hero__title">
-            Technical portfolio focused on quality,
-            debugging, and automation.
+            I build reliable, testable systems,
+            and I love chasing bugs to the root.
           </h1>
 
           <p class="hero__subtitle">
-            I troubleshoot complex web + API systems, write clear repro steps, validate expected behavior,
-            and partner with Engineers/SDETs to prevent regressions. This page highlights proof-of-work.
+            This page is a quick, skimmable extension of my resume, with real projects and proof of work.
           </p>
 
-          <div class="hero__actions">
-            <a
-              class="btn btn--primary"
-              href="https://replit.com/@austinsmith64/Austin-Smith-QA-Workshop#public/dashboard.html"
-              target="_blank"
-              rel="noreferrer"
-            >
-              View OAuth demo source (Replit) ↗
-            </a>
+          <div class="cards-3">
+            <div class="card">
+              <h3 class="card__title">How I work</h3>
+              <p class="card__text">
+                I turn vague issues into clean reproduction steps, isolate variables, and communicate findings clearly
+                so Engineers can act fast and prevent regressions.
+              </p>
+            </div>
 
+            <div class="card">
+              <h3 class="card__title">Strengths</h3>
+              <ul class="list">
+                <li>Debugging with browser dev tools + network inspection</li>
+                <li>Isolating repro steps and validating expected behavior</li>
+                <li>Writing clear, actionable bug reports (STR + evidence)</li>
+                <li>Building automation skills with Playwright and Cypress</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3 class="card__title">What I’m building next</h3>
+              <p class="card__text">
+                A stronger automation portfolio using Playwright: authentication flows, stable selectors
+                (test ids / data attributes), and regression coverage for critical user journeys.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUICK LINKS directly under About -->
+      <section class="section" id="links">
+        <div class="section__header">
+          <h2 class="section__title">Quick links</h2>
+          <p class="section__subtitle">Fast ways to verify work</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel__body">
             <a
-              class="btn btn--secondary"
+              class="row"
               href="https://www.linkedin.com/in/austincalendly/"
               target="_blank"
               rel="noreferrer"
             >
-              LinkedIn ↗
-            </a>
-          </div>
-
-          <div class="note">
-            <span class="note__badge">Note</span>
-            <span class="note__text">
-              The live demo is not always running. I enable hosting when actively sharing,
-              so the best public reference is the source.
-            </span>
-          </div>
-
-          <div class="tags" aria-label="Highlights">
-            <span class="tag">Playwright</span>
-            <span class="tag">Cypress</span>
-            <span class="tag">Postman</span>
-            <span class="tag">JavaScript / Node.js</span>
-            <span class="tag">OAuth 2.0</span>
-            <span class="tag">API Debugging</span>
-          </div>
-        </div>
-
-        <!-- Right rail -->
-        <aside class="panel hero__right" id="links" aria-label="Quick links">
-          <div class="panel__header">
-            <h2 class="panel__title">Quick links</h2>
-            <p class="panel__subtitle">Fast ways to verify work</p>
-          </div>
-
-          <div class="panel__body">
-            <a
-              class="row"
-              href="https://replit.com/@austinsmith64/Austin-Smith-QA-Workshop#public/dashboard.html"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <span class="row__label">OAuth demo source</span>
-              <span class="row__value">Replit ↗</span>
+              <span class="row__label">LinkedIn</span>
+              <span class="row__value">linkedin.com ↗</span>
             </a>
 
             <a
@@ -114,7 +106,7 @@
               rel="noreferrer"
             >
               <span class="row__label">Developer docs work</span>
-              <span class="row__value">Guide ↗</span>
+              <span class="row__value">Schedule events with AI agents ↗</span>
             </a>
 
             <a
@@ -124,36 +116,28 @@
               rel="noreferrer"
             >
               <span class="row__label">GitHub repo</span>
-              <span class="row__value">Source ↗</span>
-            </a>
-
-            <div class="divider"></div>
-
-            <a
-              class="btn btn--ghost btn--block"
-              href="mailto:{{seo.email}}"
-            >
-              Contact
+              <span class="row__value">View source ↗</span>
             </a>
           </div>
-        </aside>
+        </div>
       </section>
 
-      <!-- Featured Project -->
+      <!-- PROJECT CTA + NOTE -->
       <section class="section" id="projects">
         <div class="section__header">
           <h2 class="section__title">Featured project</h2>
           <p class="section__subtitle">
-            OAuth + API tooling built to be observable, testable, and useful for debugging lifecycle scenarios.
+            OAuth demo application built with Node.js + Fastify, designed to be observable, testable, and easy to review.
           </p>
         </div>
 
         <div class="card project">
           <div class="project__main">
             <h3 class="project__title">OAuth + Event Type Management Demo</h3>
+
             <p class="project__desc">
-              A working authorization flow with backend routes for logging, validating responses, and simulating real
-              event lifecycle behavior. Built with JavaScript + Node.js (Fastify).
+              Note: The OAuth test application I've built is only available when manually turned on so it can be enabled
+              to view as needed!. You'll find the source code for the project hosted on Replit via the button below:
             </p>
 
             <div class="project__actions">
@@ -163,17 +147,24 @@
                 target="_blank"
                 rel="noreferrer"
               >
-                View source ↗
+                View source code ↗
               </a>
 
-              <a
-                class="btn btn--secondary"
-                href="https://github.com/Smithaustincalendly/developer-support/tree/Event-Type-Onboarding-and-Management-API"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Related GitHub ↗
+              <!-- Keeps your original flow. When your app is running, /auth should work. -->
+              <a class="btn btn--secondary" href="/auth">
+                View app in action
               </a>
+            </div>
+
+            <div class="tags" aria-label="Highlights">
+              <span class="tag">Playwright</span>
+              <span class="tag">Cypress</span>
+              <span class="tag">JavaScript / Node</span>
+              <span class="tag">API Testing</span>
+              <span class="tag">OAuth 2.0</span>
+              <span class="tag">Incident Response</span>
+              <span class="tag">CI/CD</span>
+              <span class="tag">Debugging</span>
             </div>
           </div>
 
@@ -183,57 +174,22 @@
               <ul class="pill__list">
                 <li>OAuth callback handling + token exchange</li>
                 <li>API validation, payload inspection, error paths</li>
-                <li>Logging for faster defect reproduction</li>
-                <li>Testable flows for regression coverage</li>
+                <li>Logging designed for faster defect reproduction</li>
+                <li>Flows that are easy to automate and regress</li>
               </ul>
             </div>
 
             <div class="pill">
               <div class="pill__title">Why it matters</div>
               <p class="pill__text">
-                This is the “show, don’t tell” artifact: a real system you can inspect for patterns in
-                debugging, observability, and QA-minded design.
+                This is “proof of work” you can inspect quickly: structure, debugging patterns, and QA-minded design.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- About -->
-      <section class="section" id="about">
-        <div class="section__header">
-          <h2 class="section__title">How I work</h2>
-          <p class="section__subtitle">A QA mindset with service-oriented + customer-facing context.</p>
-        </div>
-
-        <div class="grid">
-          <div class="card">
-            <h3 class="card__title">Debugging + reproduction</h3>
-            <p class="card__text">
-              I turn “something feels off” into reproducible steps, isolate variables, validate expected behavior,
-              and provide Engineering with actionable artifacts (traces, payloads, clear STR).
-            </p>
-          </div>
-
-          <div class="card">
-            <h3 class="card__title">Automation growth (honest)</h3>
-            <p class="card__text">
-              I’m actively building automation skill with Playwright and Cypress. I focus on stable selectors, clear
-              assertions, and coverage of critical paths, and I learn quickly through hands-on iteration.
-            </p>
-          </div>
-
-          <div class="card">
-            <h3 class="card__title">Incidents + reliability</h3>
-            <p class="card__text">
-              Comfortable operating during high-impact issues: triage, evidence gathering, comms, and partnering across
-              teams until resolution, then driving prevention and documentation.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Toolbox -->
+      <!-- TOOLBOX -->
       <section class="section" id="toolbox">
         <div class="section__header">
           <h2 class="section__title">Toolbox</h2>
@@ -244,8 +200,8 @@
           <div class="card">
             <h3 class="card__title">Testing</h3>
             <ul class="list">
-              <li>Playwright (E2E, selectors, assertions, debug tools)</li>
-              <li>Cypress (UI automation fundamentals, selectors)</li>
+              <li>Playwright (E2E, debug, stable selectors)</li>
+              <li>Cypress (UI automation fundamentals)</li>
               <li>Postman (API validation, OAuth troubleshooting)</li>
             </ul>
           </div>
@@ -253,8 +209,8 @@
           <div class="card">
             <h3 class="card__title">Engineering</h3>
             <ul class="list">
-              <li>JavaScript / Node.js (Fastify, internal utilities)</li>
-              <li>Git/GitHub (version control, repos, PR workflow)</li>
+              <li>JavaScript / Node.js (Fastify)</li>
+              <li>Git/GitHub (PR workflow, version control)</li>
               <li>Browser DevTools (DOM, network, storage)</li>
             </ul>
           </div>
@@ -263,34 +219,9 @@
             <h3 class="card__title">Workflow</h3>
             <ul class="list">
               <li>Jira, Zendesk, Confluence</li>
-              <li>Incident response tooling</li>
-              <li>Cross-functional collaboration (PMs, SDETs, Engineers)</li>
+              <li>Incident response collaboration</li>
+              <li>Cross-functional communication</li>
             </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- Bottom CTA -->
-      <section class="cta">
-        <div class="cta__inner">
-          <div>
-            <h2 class="cta__title">Want the fastest proof of work?</h2>
-            <p class="cta__text">
-              The OAuth demo source is the most complete artifact to review patterns in debugging, logging,
-              and QA-minded design.
-            </p>
-          </div>
-
-          <div class="cta__actions">
-            <a
-              class="btn btn--primary"
-              href="https://replit.com/@austinsmith64/Austin-Smith-QA-Workshop#public/dashboard.html"
-              target="_blank"
-              rel="noreferrer"
-            >
-              View source ↗
-            </a>
-            <a class="btn btn--ghost" href="#projects">Back to projects</a>
           </div>
         </div>
       </section>
