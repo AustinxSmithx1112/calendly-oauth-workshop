@@ -2,351 +2,444 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="https://calendly.com/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>{{seo.title}}</title>
 
-    <!-- Basic SEO tags (kept from original) -->
+    <!-- Basic SEO tags -->
     <link rel="canonical" href="{{seo.url}}">
     <meta name="description"        content="{{seo.description}}">
     <meta property="og:title"       content="{{seo.title}}">
-    <meta property="og:type"        content="article">
+    <meta property="og:type"        content="website">
     <meta property="og:url"         content="{{seo.url}}">
     <meta property="og:description" content="{{seo.description}}">
     <meta property="og:image"       content="{{seo.image}}">
     <meta name="twitter:card"       content="summary" />
 
-    <!-- Calendly-inspired stylesheet -->
+    <!-- Your stylesheet -->
     <link rel="stylesheet" href="/style.css" />
   </head>
 
-  <body class="cal-root">
-
-    <!-- =========  HERO  ========= -->
-    <header class="hero">
-      <div class="hero__inner">
-
-        <img src="https://marketing-assets.calendly.com/media/logo.svg"
-             alt="Calendly logo"
-             style="height: 40px;"
-             class="hero__logo" />
-
-        <h1 class="hero__headline">
-          Austin Smith
-          <span class="hero__headline--sub">QA-minded Developer Support Specialist • Automation Builder</span>
-        </h1>
-
-        <p class="hero__subcopy">
-          I build reliable, testable systems, and I love chasing bugs to the root.<br />
-          This page is a quick, skimmable extension of my resume, with real projects and proof of work.
-        </p>
-
-        <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
-          <a href="/auth" class="btn btn--primary">
-            <svg class="btn__icon" viewBox="0 0 24 24">
-              <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            Check out my app
-          </a>
-
-          <a href="{{seo.url}}" class="btn btn--secondary" style="text-decoration:none;">
-            <svg class="btn__icon" viewBox="0 0 24 24">
-              <path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              <path d="M10 14L21 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              <path d="M21 14v7H3V3h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-            Open this page link
-          </a>
+  <body class="site">
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <div class="topbar__left">
+          <span class="logo-mark" aria-hidden="true">{"</span>
+          <span class="topbar__name">Austin Smith</span>
+          <span class="topbar__role">Technical Portfolio</span>
         </div>
 
-        <p style="margin-top:14px; opacity:.9;">
-          <strong>Current:</strong> Developer Support Specialist III @ Calendly •
-          <strong>Focus:</strong> QA Engineer track (manual + automation + systems thinking)
-        </p>
-
-        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-          <span class="chip">Playwright</span>
-          <span class="chip">Cypress</span>
-          <span class="chip">JavaScript / Node</span>
-          <span class="chip">API Testing</span>
-          <span class="chip">OAuth 2.0</span>
-          <span class="chip">Incident Response</span>
-          <span class="chip">CI/CD</span>
-          <span class="chip">Debugging</span>
-        </div>
+        <nav class="topbar__nav" aria-label="Primary">
+          <a class="navlink" href="#projects">Projects</a>
+          <a class="navlink" href="#about">About</a>
+          <a class="navlink" href="#toolbox">Toolbox</a>
+          <a class="navlink" href="#links">Links</a>
+        </nav>
       </div>
     </header>
 
-    <!-- =========  QUICK LINKS  ========= -->
-    <section class="steps" style="padding-top: 10px;">
-      <h2 class="steps__title">Quick links</h2>
-      <div class="steps__grid">
+    <!-- Hero -->
+    <main class="container">
+      <section class="hero">
+        <div class="hero__grid">
+          <div class="hero__content">
+            <h1 class="hero__title">
+              I build reliable, testable systems,<br />
+              and I love chasing bugs to the root.
+            </h1>
 
-        <div class="step">
-          <h3 class="step__label">LinkedIn</h3>
-          <p class="step__copy">
-            <a href="https://www.linkedin.com/in/austincalendly/" target="_blank" rel="noreferrer">
-              linkedin.com/in/austincalendly ↗
+            <p class="hero__subtitle">
+              This page is a quick, skimmable extension of my resume, with real projects and proof of work.
+            </p>
+
+            <div class="hero__cta">
+              <a
+                class="btn btn--primary"
+                href="https://replit.com/@austinsmith64/Austin-Smith-QA-Workshop#public/dashboard.html"
+                target="_blank"
+                rel="noreferrer"
+              >
+                View the public code ↗
+              </a>
+
+              <div class="hero__note">
+                <span class="badge badge--note">Note</span>
+                <span>
+                  The live demo isn’t always running. I enable hosting when I’m actively sharing it,
+                  so the most reliable link is the public source.
+                </span>
+              </div>
+            </div>
+
+            <div class="chips" aria-label="Skills highlights">
+              <span class="chip">Playwright</span>
+              <span class="chip">Cypress</span>
+              <span class="chip">JavaScript / Node</span>
+              <span class="chip">API Testing</span>
+              <span class="chip">OAuth 2.0</span>
+              <span class="chip">Incident Response</span>
+              <span class="chip">CI/CD</span>
+              <span class="chip">Debugging</span>
+            </div>
+          </div>
+
+          <!-- Quick links card -->
+          <aside class="card hero__card" id="links" aria-label="Quick links">
+            <div class="card__header">
+              <h2 class="card__title">Quick links</h2>
+              <p class="card__meta">Fast ways to verify work</p>
+            </div>
+
+            <div class="card__body">
+              <a class="linkrow" href="https://www.linkedin.com/in/austincalendly/" target="_blank" rel="noreferrer">
+                <span class="linkrow__label">LinkedIn</span>
+                <span class="linkrow__value">linkedin.com/in/austincalendly ↗</span>
+              </a>
+
+              <a class="linkrow" href="https://developer.calendly.com/schedule-events-with-ai-agents" target="_blank" rel="noreferrer">
+                <span class="linkrow__label">Developer docs work</span>
+                <span class="linkrow__value">Schedule events with AI agents ↗</span>
+              </a>
+
+              <a class="linkrow" href="https://github.com/Smithaustincalendly/developer-support/tree/Event-Type-Onboarding-and-Management-API" target="_blank" rel="noreferrer">
+                <span class="linkrow__label">Repo</span>
+                <span class="linkrow__value">View source on GitHub ↗</span>
+              </a>
+
+              <div class="divider" role="separator" aria-hidden="true"></div>
+
+              <a
+                class="btn btn--secondary btn--block"
+                href="https://replit.com/@austinsmith64/Austin-Smith-QA-Workshop#public/dashboard.html"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Proof of work (source) ↗
+              </a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- About / How I work -->
+      <section class="section" id="about">
+        <div class="section__header">
+          <h2 class="section__title">About me</h2>
+          <p class="section__subtitle">How I work, what I’m strong at, what I’m building next</p>
+        </div>
+
+        <div class="grid grid--3">
+          <div class="card">
+            <div class="card__header">
+              <h3 class="card__title">How I work</h3>
+            </div>
+            <div class="card__body">
+              <p>
+                Over the last 3+ years, I’ve worked deep in product behavior: scheduling flows, APIs,
+                OAuth, integrations, and the real-world edge cases that only show up at scale.
+                I’m calm under pressure, strong at reproducing defects, and I love pairing with engineers
+                to turn “weird customer behavior” into clear root causes and shippable fixes.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__header">
+              <h3 class="card__title">Strengths</h3>
+            </div>
+            <div class="card__body">
+              <ul class="list">
+                <li>Debugging with browser dev tools</li>
+                <li>Isolating repro steps and validating expected behavior</li>
+                <li>API validation and payload inspection</li>
+                <li>Clear bug reports and crisp communication</li>
+                <li>Translating customer pain into actionable engineering work</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__header">
+              <h3 class="card__title">What I’m building next</h3>
+            </div>
+            <div class="card__body">
+              <p>
+                A stronger automation portfolio using Playwright: authentication, regression checks,
+                stable selectors (test IDs/data attributes), test data strategy, and repeatable patterns.
+                I’m also sharpening QA fundamentals: risk-based testing, coverage thinking, and quality metrics.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured project -->
+      <section class="section" id="projects">
+        <div class="section__header">
+          <h2 class="section__title">Featured project</h2>
+          <p class="section__subtitle">OAuth + API tooling demo, built to be observable and testable</p>
+        </div>
+
+        <div class="card project">
+          <div class="project__left">
+            <h3 class="project__title">OAuth + Event Type Management Demo</h3>
+            <p class="project__desc">
+              A real end-to-end authorization flow with backend routes for validation, logging, and API calls —
+              designed to reproduce issues reliably and speed up debugging.
+            </p>
+
+            <div class="project__actions">
+              <a
+                class="btn btn--primary"
+                href="https://replit.com/@austinsmith64/Austin-Smith-QA-Workshop#public/dashboard.html"
+                target="_blank"
+                rel="noreferrer"
+              >
+                View the code ↗
+              </a>
+
+              <a
+                class="btn btn--secondary"
+                href="https://github.com/Smithaustincalendly/developer-support/tree/Event-Type-Onboarding-and-Management-API"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Related repo ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="project__right">
+            <ol class="steps">
+              <li class="step">
+                <span class="step__badge">1</span>
+                <div class="step__content">
+                  <div class="step__title">Real OAuth flow</div>
+                  <div class="step__text">
+                    Redirects to an OAuth screen, handles the callback, exchanges authorization codes,
+                    and stores access tokens for API calls.
+                  </div>
+                </div>
+              </li>
+
+              <li class="step">
+                <span class="step__badge">2</span>
+                <div class="step__content">
+                  <div class="step__title">API-first tooling</div>
+                  <div class="step__text">
+                    Built with JavaScript + Node.js + Fastify. Includes backend routes for validation,
+                    logging, and simulating realistic lifecycle scenarios for debugging.
+                  </div>
+                </div>
+              </li>
+
+              <li class="step">
+                <span class="step__badge">3</span>
+                <div class="step__content">
+                  <div class="step__title">QA mindset</div>
+                  <div class="step__text">
+                    Designed to reproduce issues reliably: inspect payloads, compare network traces,
+                    verify responses, and iterate quickly while keeping the system observable.
+                  </div>
+                </div>
+              </li>
+            </ol>
+
+            <div class="project__hint">
+              <span class="badge badge--hint">Tip</span>
+              <span>If you want the “resume version,” skim the sections here and click “View the code.”</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QA + automation -->
+      <section class="section">
+        <div class="section__header">
+          <h2 class="section__title">QA + automation</h2>
+          <p class="section__subtitle">What I’m actively practicing and proving out</p>
+        </div>
+
+        <div class="grid grid--3">
+          <div class="card">
+            <div class="card__header">
+              <h3 class="card__title">Playwright</h3>
+              <p class="card__meta">E2E + debugging</p>
+            </div>
+            <div class="card__body">
+              <p>
+                End-to-end tests mirroring real flows, stable selectors (test IDs/data attributes),
+                DOM + network debugging, and regression coverage for critical paths.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__header">
+              <h3 class="card__title">Cypress</h3>
+              <p class="card__meta">Selectors + assertions</p>
+            </div>
+            <div class="card__body">
+              <p>
+                Coursework + hands-on practice: selectors, assertions, and debugging to validate UI behavior
+                and catch regressions.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__header">
+              <h3 class="card__title">API testing</h3>
+              <p class="card__meta">Postman + traces</p>
+            </div>
+            <div class="card__body">
+              <p>
+                Frequent use for validating endpoints, inspecting payloads, troubleshooting OAuth flows,
+                and comparing expected vs actual behavior across environments.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience snapshot -->
+      <section class="section">
+        <div class="section__header">
+          <h2 class="section__title">Experience snapshot</h2>
+          <p class="section__subtitle">How this translates to QA work in an Agile environment</p>
+        </div>
+
+        <div class="grid grid--3">
+          <div class="card">
+            <div class="card__header">
+              <h3 class="card__title">Developer Support Specialist III</h3>
+              <p class="card__meta">SaaS • APIs • Integrations</p>
+            </div>
+            <div class="card__body">
+              <p>
+                Troubleshoot complex issues across APIs, scheduling flows, and integrations. Reproduce bugs,
+                isolate regressions, analyze logs and network traces, and partner with engineers to ship fixes.
+                Contribute internal tools and documentation to improve developer experience and support velocity.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__header">
+              <h3 class="card__title">Incident response</h3>
+              <p class="card__meta">Triage • evidence • comms</p>
+            </div>
+            <div class="card__body">
+              <p>
+                Comfortable in high-pressure situations: triage quickly, communicate clearly, gather evidence,
+                and keep stakeholders aligned until resolution.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__header">
+              <h3 class="card__title">Collaboration</h3>
+              <p class="card__meta">PMs • SDETs • Engineering</p>
+            </div>
+            <div class="card__body">
+              <p>
+                Strong cross-functional communication. I enjoy writing crisp repro steps, clarifying acceptance criteria,
+                and advocating for quality.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Toolbox -->
+      <section class="section" id="toolbox">
+        <div class="section__header">
+          <h2 class="section__title">Toolbox</h2>
+          <p class="section__subtitle">The stack I’m most comfortable building and testing with</p>
+        </div>
+
+        <div class="grid grid--3">
+          <div class="card">
+            <div class="card__header">
+              <h3 class="card__title">Languages</h3>
+            </div>
+            <div class="card__body">
+              <ul class="list">
+                <li>JavaScript (primary)</li>
+                <li>Node.js backend scripting</li>
+                <li>Testing-focused patterns</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__header">
+              <h3 class="card__title">Testing</h3>
+            </div>
+            <div class="card__body">
+              <ul class="list">
+                <li>Playwright</li>
+                <li>Cypress</li>
+                <li>Postman / API validation</li>
+                <li>Selector strategy (test IDs, data attributes)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__header">
+              <h3 class="card__title">Dev workflow</h3>
+            </div>
+            <div class="card__body">
+              <ul class="list">
+                <li>Git + GitHub</li>
+                <li>GitHub Desktop</li>
+                <li>VS Code</li>
+                <li>Browser dev tools debugging</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom CTA -->
+      <section class="section section--cta">
+        <div class="cta card">
+          <div class="cta__content">
+            <h2 class="cta__title">Want the fastest proof of work?</h2>
+            <p class="cta__text">
+              The OAuth demo is the best “show, don’t tell” example of how I build and debug.
+              It’s a real end-to-end flow using Node + Fastify and API integrations.
+            </p>
+          </div>
+
+          <div class="cta__actions">
+            <a
+              class="btn btn--primary"
+              href="https://replit.com/@austinsmith64/Austin-Smith-QA-Workshop#public/dashboard.html"
+              target="_blank"
+              rel="noreferrer"
+            >
+              View the public code ↗
             </a>
-          </p>
+            <a class="btn btn--secondary" href="#links">More links</a>
+          </div>
         </div>
+      </section>
+    </main>
 
-        <div class="step">
-          <h3 class="step__label">Developer docs work</h3>
-          <p class="step__copy">
-            <a href="https://developer.calendly.com/schedule-events-with-ai-agents" target="_blank" rel="noreferrer">
-              Schedule Events with AI Agents ↗
-            </a>
-          </p>
-        </div>
-
-        <div class="step">
-          <h3 class="step__label">Repo</h3>
-          <p class="step__copy">
-            <a href="https://github.com/Smithaustincalendly/developer-support/tree/Event-Type-Onboarding-and-Management-API" target="_blank" rel="noreferrer">
-              View source on GitHub ↗
-            </a>
-          </p>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- =========  ABOUT / SUMMARY  ========= -->
-    <section class="steps">
-      <h2 class="steps__title">About me</h2>
-
-      <div class="steps__grid">
-        <div class="step" style="grid-column: span 2;">
-          <h3 class="step__label">How I work</h3>
-          <p class="step__copy">
-            Over the last 3+ years at Calendly, I’ve worked deep in the product: scheduling flows, APIs,
-            OAuth, integrations, and the real-world edge cases that only show up at scale.
-            I’m calm under pressure, strong at reproducing defects, and I love pairing with engineers to
-            turn “weird customer behavior” into clear root causes and shippable fixes.
-          </p>
-        </div>
-
-        <div class="step">
-          <h3 class="step__label">Strengths</h3>
-          <p class="step__copy">
-            Debugging with browser dev tools, isolating repro steps, validating API behavior, writing clear bug reports,
-            and translating customer pain into actionable engineering work. Strong cross-functional communication
-            with PMs, SDETs, and engineers.
-          </p>
-        </div>
-
-        <div class="step">
-          <h3 class="step__label">What I’m building next</h3>
-          <p class="step__copy">
-            A stronger automation portfolio using Playwright: authentication, regression checks, stable selectors,
-            test data strategy, and repeatable patterns. I’m also sharpening my QA fundamentals: risk-based testing,
-            coverage thinking, and quality metrics.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========  PROJECT HIGHLIGHT  ========= -->
-    <section class="steps">
-      <h2 class="steps__title">Featured project: Calendly OAuth + Event Type Management Demo</h2>
-
-      <div class="steps__grid">
-        <div class="step">
-          <span class="step__badge">1</span>
-          <h3 class="step__label">Real OAuth flow</h3>
-          <p class="step__copy">
-            Redirects to Calendly’s OAuth screen, handles the callback, exchanges authorization codes,
-            and stores access tokens for API calls.
-          </p>
-        </div>
-
-        <div class="step">
-          <span class="step__badge">2</span>
-          <h3 class="step__label">API-first tooling</h3>
-          <p class="step__copy">
-            Built with JavaScript + Node.js + Fastify. Includes backend routes for validation, logging,
-            and simulating realistic event lifecycle scenarios for debugging.
-          </p>
-        </div>
-
-        <div class="step">
-          <span class="step__badge">3</span>
-          <h3 class="step__label">QA mindset</h3>
-          <p class="step__copy">
-            Designed to reproduce issues reliably: inspect payloads, compare network traces, verify responses,
-            and iterate quickly while keeping the system observable.
-          </p>
-        </div>
-      </div>
-
-      <div style="text-align:center; margin-top: 18px;">
-        <a href="/auth" class="btn btn--primary">
-          <svg class="btn__icon" viewBox="0 0 24 24">
-            <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor"
-                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          Check out my app
-        </a>
-        <p style="margin-top:10px; opacity:.85;">
-          Tip: If you want the “resume version,” just skim the sections below and click the app button.
-        </p>
-      </div>
-    </section>
-
-    <!-- =========  QA / AUTOMATION  ========= -->
-    <section class="steps">
-      <h2 class="steps__title">QA + automation (what I’m actively practicing)</h2>
-
-      <div class="steps__grid">
-
-        <div class="step">
-          <h3 class="step__label">Playwright</h3>
-          <p class="step__copy">
-            End-to-end tests mirroring real scheduling flows, stable selectors (test IDs/data attributes),
-            DOM + network debugging, and regression coverage for critical paths.
-          </p>
-        </div>
-
-        <div class="step">
-          <h3 class="step__label">Cypress</h3>
-          <p class="step__copy">
-            Coursework + hands-on practice: selectors, assertions, and debugging to validate UI behavior and catch regressions.
-          </p>
-        </div>
-
-        <div class="step">
-          <h3 class="step__label">API Testing (Postman)</h3>
-          <p class="step__copy">
-            Daily use for validating endpoints, inspecting payloads, troubleshooting OAuth flows,
-            and comparing expected vs actual behavior across environments.
-          </p>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- =========  EXPERIENCE SNAPSHOT  ========= -->
-    <section class="steps">
-      <h2 class="steps__title">Experience snapshot</h2>
-
-      <div class="steps__grid">
-        <div class="step" style="grid-column: span 2;">
-          <h3 class="step__label">Developer Support Specialist III @ Calendly</h3>
-          <p class="step__copy">
-            I troubleshoot complex customer issues across APIs, scheduling flows, and integrations.
-            I reproduce bugs, isolate regressions, analyze logs and network traces, and partner with engineers to ship fixes.
-            I’ve also contributed internal tools and documentation to improve developer experience and support velocity.
-          </p>
-        </div>
-
-        <div class="step">
-          <h3 class="step__label">Incident response</h3>
-          <p class="step__copy">
-            Comfortable in high-pressure situations: triage quickly, communicate clearly, gather evidence,
-            and keep stakeholders aligned until resolution.
-          </p>
-        </div>
-
-        <div class="step">
-          <h3 class="step__label">Collaboration</h3>
-          <p class="step__copy">
-            Strong relationships with Engineering, SDETs, and Product.
-            I enjoy writing crisp repro steps, clarifying acceptance criteria, and advocating for quality.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========  TOOLBOX  ========= -->
-    <section class="steps">
-      <h2 class="steps__title">Toolbox</h2>
-
-      <div class="steps__grid">
-        <div class="step">
-          <h3 class="step__label">Languages</h3>
-          <p class="step__copy">JavaScript (primary), Node.js backend scripting, and testing-focused patterns.</p>
-        </div>
-
-        <div class="step">
-          <h3 class="step__label">Testing</h3>
-          <p class="step__copy">Playwright, Cypress, Postman, API validation, and selector strategy.</p>
-        </div>
-
-        <div class="step">
-          <h3 class="step__label">Dev workflow</h3>
-          <p class="step__copy">Git, GitHub Desktop, VS Code, and practical debugging in browser dev tools.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========  CTA  ========= -->
-    <section class="steps">
-      <h2 class="steps__title">Want the fastest proof of work?</h2>
-
-      <div style="text-align:center;">
-        <p style="max-width: 780px; margin: 0 auto 16px; opacity: .9;">
-          The OAuth demo is the best “show, don’t tell” example of how I build and debug.
-          It’s a real end-to-end flow using Node + Fastify and Calendly’s APIs.
-        </p>
-
-        <a href="/auth" class="btn btn--primary">
-          <svg class="btn__icon" viewBox="0 0 24 24">
-            <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor"
-                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          Check out my app
-        </a>
-      </div>
-    </section>
-
-    <!-- =========  FOOTER  ========= -->
+    <!-- Footer -->
     <footer class="footer">
-      <small class="footer__copy">
-        Built by Austin Smith • Developer Support @ Calendly •
-        Source on
-        <a href="https://github.com/Smithaustincalendly/developer-support/tree/Event-Type-Onboarding-and-Management-API" target="_blank" rel="noreferrer">
-          GitHub ↗
-        </a>
-        • LinkedIn:
-        <a href="https://www.linkedin.com/in/austincalendly/" target="_blank" rel="noreferrer">
-          austincalendly ↗
-        </a>
-      </small>
+      <div class="container footer__inner">
+        <small class="footer__text">
+          Built by Austin Smith • Technical Portfolio •
+          <a href="https://github.com/Smithaustincalendly/developer-support/tree/Event-Type-Onboarding-and-Management-API" target="_blank" rel="noreferrer">Source on GitHub ↗</a>
+          •
+          <a href="https://www.linkedin.com/in/austincalendly/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        </small>
+      </div>
     </footer>
-
-    <!-- =========  OPTIONAL: tiny helper styles if your style.css doesn't include chips/secondary button ========= -->
-    <style>
-      /* These are intentionally minimal and will defer to your /style.css if it already defines these. */
-      .chip {
-        display:inline-flex;
-        align-items:center;
-        padding: 6px 10px;
-        border-radius: 999px;
-        border: 1px solid rgba(255,255,255,.18);
-        background: rgba(255,255,255,.06);
-        font-size: 13px;
-        letter-spacing: .2px;
-      }
-      .btn--secondary {
-        display:inline-flex;
-        align-items:center;
-        justify-content:center;
-        gap:10px;
-        padding: 12px 18px;
-        border-radius: 14px;
-        border: 1px solid rgba(255,255,255,.25);
-        background: rgba(255,255,255,.08);
-        color: inherit;
-        transition: transform .08s ease, background .15s ease;
-      }
-      .btn--secondary:hover {
-        background: rgba(255,255,255,.12);
-        transform: translateY(-1px);
-      }
-    </style>
-
   </body>
 </html>
