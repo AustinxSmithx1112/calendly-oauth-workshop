@@ -2,288 +2,220 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>{{seo.title}}</title>
 
     <link rel="canonical" href="{{seo.url}}">
-    <meta name="description"        content="{{seo.description}}">
-    <meta property="og:title"       content="{{seo.title}}">
-    <meta property="og:type"        content="website">
-    <meta property="og:url"         content="{{seo.url}}">
+    <meta name="description" content="{{seo.description}}">
+    <meta property="og:title" content="{{seo.title}}">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="{{seo.url}}">
     <meta property="og:description" content="{{seo.description}}">
-    <meta property="og:image"       content="{{seo.image}}">
-    <meta name="twitter:card"       content="summary" />
+    <meta property="og:image" content="{{seo.image}}">
+    <meta name="twitter:card" content="summary" />
 
     <link rel="stylesheet" href="/style.css" />
   </head>
 
-  <body class="page">
-    <!-- Top nav -->
-    <header class="topbar">
-      <div class="container topbar__inner">
-        <a class="brand" href="#top" aria-label="Home">
-          <span class="brand__dot" aria-hidden="true"></span>
-          <span class="brand__name">Austin Smith</span>
-          <span class="brand__sub">Technical Portfolio</span>
-        </a>
+  <body>
+    <!-- ===== NAV ===== -->
+    <nav class="nav">
+      <div class="nav__inner">
+        <div class="nav__brand">{ } Austin Smith</div>
+        <div class="nav__links">
+          <a href="#projects">Projects</a>
+          <a href="#about">About</a>
+          <a href="#toolbox">Toolbox</a>
+        </div>
+      </div>
+    </nav>
 
-        <nav class="nav">
-          <a class="nav__link" href="#about">About</a>
-          <a class="nav__link" href="#quick-links">Quick links</a>
-          <a class="nav__link" href="#projects">Projects</a>
-          <a class="nav__link" href="#toolbox">Toolbox</a>
-        </nav>
+    <!-- ===== HERO ===== -->
+    <header class="hero">
+      <div class="hero__content">
+        <span class="hero__eyebrow">Technical portfolio</span>
+
+        <h1 class="hero__headline">
+          I build reliable, testable systems,<br />
+          and I love chasing bugs to the root.
+        </h1>
+
+        <p class="hero__subtext">
+          A skimmable extension of my resume with real projects and proof of work.
+        </p>
+
+        <div class="hero__buttons">
+          <a
+            class="btn btn--primary"
+            href="https://github.com/AustinxSmithx1112?tab=repositories"
+            target="_blank"
+          >
+            View the public code ↗
+          </a>
+
+          <a
+            class="btn btn--secondary"
+            href="https://austin-smith-qa-workshop--austinsmith64.replit.app/auth"
+            target="_blank"
+          >
+            View the app in action ↗
+          </a>
+        </div>
+
+        <p class="hero__note">
+          <strong>Note:</strong> The OAuth test application I’ve built is only available when manually
+          turned on so it can be enabled to view as needed. The most reliable way to explore this work
+          is via the public source code linked below.
+        </p>
+
+        <div class="hero__buttons">
+          <a
+            class="btn btn--ghost"
+            href="https://replit.com/@austinsmith64/Austin-Smith-QA-Workshop#public/dashboard.html"
+            target="_blank"
+          >
+            Source code (Replit) ↗
+          </a>
+
+          <a
+            class="btn btn--ghost"
+            href="https://austin-smith-qa-workshop--austinsmith64.replit.app/auth"
+            target="_blank"
+          >
+            App demo (OAuth flow) ↗
+          </a>
+        </div>
       </div>
     </header>
 
-    <main id="top">
-      <!-- Hero -->
-      <section class="hero">
-        <div class="container">
-          <h1 class="hero__title">
-            I build reliable, testable systems, and I love chasing bugs to the root.
-          </h1>
-          <p class="hero__subtitle">
-            This page is a quick, skimmable extension of my resume, with real projects and proof of work.
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="section">
+      <h2>About me</h2>
+      <p class="section__intro">
+        How I work, how I think about testing, and what I’m building next.
+      </p>
+
+      <div class="grid grid--three">
+        <div class="card">
+          <h3>How I work</h3>
+          <p>
+            I’ve spent years supporting complex SaaS products, which trained me to think in terms of
+            real customer behavior, edge cases, and system interactions. I’m most effective when I
+            can reproduce issues end-to-end, validate expected behavior, and collaborate closely
+            with engineers to close gaps between intent and reality.
           </p>
-
-          <!-- About cards FIRST (per your request) -->
-          <section id="about" class="section section--tight">
-            <div class="grid grid--3">
-              <article class="card">
-                <h2 class="card__title">How I work</h2>
-                <p class="card__text">
-                  I turn vague issues into clear reproduction steps, isolate variables, and communicate findings
-                  clearly so Engineers can act fast and prevent regressions.
-                </p>
-              </article>
-
-              <article class="card">
-                <h2 class="card__title">Strengths</h2>
-                <ul class="list">
-                  <li>Debugging with browser dev tools + network inspection</li>
-                  <li>Isolating repro steps and validating expected behavior</li>
-                  <li>Writing clear, actionable bug reports (STR + evidence)</li>
-                  <li>Building automation skills with Playwright and Cypress</li>
-                </ul>
-              </article>
-
-              <article class="card">
-                <h2 class="card__title">What I’m building next</h2>
-                <p class="card__text">
-                  A stronger automation portfolio using Playwright: authentication flows, stable selectors
-                  (test ids / data attributes), and regression coverage across critical user journeys.
-                </p>
-              </article>
-            </div>
-          </section>
-
-          <!-- Quick links (directly under About) -->
-          <section id="quick-links" class="section section--tight">
-            <div class="section__head">
-              <h2 class="section__title">Quick links</h2>
-              <p class="section__desc">Fast ways to verify work</p>
-            </div>
-
-            <div class="panel">
-              <div class="panel__row">
-                <span class="panel__label">LinkedIn</span>
-                <a class="panel__link" href="https://www.linkedin.com/in/austincalendly/" target="_blank" rel="noreferrer">
-                  linkedin.com/in/austincalendly <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-
-              <div class="panel__row">
-                <span class="panel__label">Developer docs work</span>
-                <a class="panel__link" href="https://replit.com/@austinsmith64/Austin-Smith-QA-Workshop#public/dashboard.html" target="_blank" rel="noreferrer">
-                  Schedule events + OAuth app source (Replit) <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-
-              <div class="panel__row">
-                <span class="panel__label">GitHub</span>
-                <a class="panel__link" href="https://github.com/AustinxSmithx1112?tab=repositories" target="_blank" rel="noreferrer">
-                  Repositories <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-
-              <div class="panel__row">
-                <span class="panel__label">QA Automation repo</span>
-                <a class="panel__link" href="https://github.com/AustinxSmithx1112/qa-automation-playwright" target="_blank" rel="noreferrer">
-                  qa-automation-playwright <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </div>
-          </section>
         </div>
-      </section>
 
-      <!-- Projects -->
-      <section id="projects" class="section">
-        <div class="container">
-          <div class="section__head">
-            <h2 class="section__title">Projects</h2>
-            <p class="section__desc">
-              Public proof of work you can review quickly: source code, automation coverage, and practical QA thinking.
-            </p>
+        <div class="card">
+          <h3>How I approach testing</h3>
+          <p>
+            I don’t stop at the happy path. My approach to testing is rooted in trying to break
+            workflows using known customer patterns, misuse cases, and system boundaries I’ve
+            observed through years of customer support experience.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>What I’m building next</h3>
+          <p>
+            I’m actively expanding my automation portfolio with Playwright, focusing on
+            authentication flows, regression coverage, API-driven setup, and more realistic
+            end-to-end test scenarios across both Calendly-style applications and public practice
+            environments.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== QUICK LINKS ===== -->
+    <section class="section section--compact">
+      <div class="quick-links">
+        <h3>Quick links</h3>
+        <p>Fast ways to verify work</p>
+
+        <div class="quick-links__list">
+          <div class="quick-link">
+            <span>GitHub</span>
+            <a href="https://github.com/AustinxSmithx1112" target="_blank">Repositories ↗</a>
           </div>
 
-          <div class="stack">
-            <!-- OAuth project card -->
-            <article class="card card--project">
-              <div class="card__head">
-                <h3 class="card__title">OAuth + Event Type Management Demo</h3>
-                <span class="badge">Node</span>
-                <span class="badge">Fastify</span>
-                <span class="badge">OAuth 2.0</span>
-                <span class="badge">API</span>
-              </div>
-
-              <p class="card__text">
-                Note: The OAuth test application I've built is only available when manually turned on so it can be enabled
-                to view as needed!. You'll find the source code for the project hosted on Replit via the button below:
-              </p>
-
-              <div class="actions">
-                <a class="btn btn--primary"
-                   href="https://replit.com/@austinsmith64/Austin-Smith-QA-Workshop#public/dashboard.html"
-                   target="_blank" rel="noreferrer">
-                  View source code <span aria-hidden="true">↗</span>
-                </a>
-
-                <a class="btn btn--ghost"
-                   href="https://austin-smith-qa-workshop--austinsmith64.replit.app/auth"
-                   target="_blank" rel="noreferrer">
-                  View app in action <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-
-              <div class="grid grid--2 project__grid">
-                <div class="subcard">
-                  <h4 class="subcard__title">What it demonstrates</h4>
-                  <ul class="list list--compact">
-                    <li>OAuth callback handling + token exchange</li>
-                    <li>API validation, payload inspection, error paths</li>
-                    <li>Login designed for faster defect reproduction</li>
-                    <li>Flows that are easy to automate and regress</li>
-                  </ul>
-                </div>
-
-                <div class="subcard">
-                  <h4 class="subcard__title">Why it matters</h4>
-                  <p class="subcard__text">
-                    This is “proof of work” you can inspect quickly: structure, debugging patterns, and QA-minded design.
-                  </p>
-                </div>
-              </div>
-            </article>
-
-            <!-- QA automation project card (new) -->
-            <article class="card card--project">
-              <div class="card__head">
-                <h3 class="card__title">QA Automation Specs (Playwright)</h3>
-                <span class="badge">Playwright</span>
-                <span class="badge">E2E</span>
-                <span class="badge">Selectors</span>
-                <span class="badge">Auth flows</span>
-              </div>
-
-              <p class="card__text">
-                A growing library of Playwright specs focused on realistic QA work: stable selectors, clear assertions
-                (test ids + innerText), and repeatable flows. Includes login and core user-journey checks across
-                Calendly and the Practice Software Testing demo site.
-              </p>
-
-              <div class="actions">
-                <a class="btn btn--primary"
-                   href="https://github.com/AustinxSmithx1112/qa-automation-playwright"
-                   target="_blank" rel="noreferrer">
-                  View QA automation repo <span aria-hidden="true">↗</span>
-                </a>
-
-                <a class="btn btn--ghost"
-                   href="https://github.com/AustinxSmithx1112?tab=repositories"
-                   target="_blank" rel="noreferrer">
-                  Browse all repos <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-
-              <div class="grid grid--2 project__grid">
-                <div class="subcard">
-                  <h4 class="subcard__title">What’s inside</h4>
-                  <ul class="list list--compact">
-                    <li>Login flows with stable selectors (data-test / test ids)</li>
-                    <li>Assertions using <code>test id + innerText</code> for reliability</li>
-                    <li>Trace-first debugging mindset (UI mode, screenshots, reports)</li>
-                    <li>Repeatable patterns: clear setup, clear expectations</li>
-                  </ul>
-                </div>
-
-                <div class="subcard">
-                  <h4 class="subcard__title">How I approach stability</h4>
-                  <p class="subcard__text">
-                    I prefer verifying a known test id and asserting <code>innerText</code> contains expected copy,
-                    rather than relying only on “visible” checks that can be flaky depending on timing and DOM changes.
-                  </p>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Toolbox -->
-      <section id="toolbox" class="section">
-        <div class="container">
-          <div class="section__head">
-            <h2 class="section__title">Toolbox</h2>
-            <p class="section__desc">Tools I use to validate behavior, isolate issues, and prevent regressions.</p>
+          <div class="quick-link">
+            <span>QA Automation Repo</span>
+            <a
+              href="https://github.com/AustinxSmithx1112/qa-automation-playwright"
+              target="_blank"
+            >
+              qa-automation-playwright ↗
+            </a>
           </div>
 
-          <div class="grid grid--3">
-            <article class="card">
-              <h3 class="card__title">Testing</h3>
-              <ul class="list list--compact">
-                <li>Playwright (E2E, debug, stable selectors)</li>
-                <li>Cypress (UI automation fundamentals)</li>
-                <li>Postman (API validation, OAuth troubleshooting)</li>
-              </ul>
-            </article>
+          <div class="quick-link">
+            <span>Developer docs work</span>
+            <a
+              href="https://developer.calendly.com/schedule-events-with-ai-agents"
+              target="_blank"
+            >
+              Schedule events with AI agents ↗
+            </a>
+          </div>
 
-            <article class="card">
-              <h3 class="card__title">Engineering</h3>
-              <ul class="list list--compact">
-                <li>JavaScript / Node.js (Fastify)</li>
-                <li>Git/GitHub (PR workflow, version control)</li>
-                <li>Browser DevTools (DOM, network, storage)</li>
-              </ul>
-            </article>
-
-            <article class="card">
-              <h3 class="card__title">Workflow</h3>
-              <ul class="list list--compact">
-                <li>Cross-functional communication</li>
-                <li>Incident response collaboration</li>
-                <li>Writing actionable bug reports</li>
-              </ul>
-            </article>
+          <div class="quick-link">
+            <span>OAuth demo</span>
+            <a
+              href="https://austin-smith-qa-workshop--austinsmith64.replit.app/auth"
+              target="_blank"
+            >
+              Start OAuth flow ↗
+            </a>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <footer class="footer">
-        <div class="container footer__inner">
-          <span class="muted">© Austin Smith</span>
-          <span class="footer__links">
-            <a href="https://www.linkedin.com/in/austincalendly/" target="_blank" rel="noreferrer">LinkedIn</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://github.com/AustinxSmithx1112?tab=repositories" target="_blank" rel="noreferrer">GitHub</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://github.com/AustinxSmithx1112/qa-automation-playwright" target="_blank" rel="noreferrer">QA Automation</a>
-          </span>
-        </div>
-      </footer>
-    </main>
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects" class="section">
+      <h2>Projects</h2>
+
+      <div class="project">
+        <h3>Calendly OAuth Test Application</h3>
+        <p>
+          A full end-to-end OAuth 2.0 test application demonstrating how to build a custom integration
+          using public API documentation. This project showcases my ability to implement the complete
+          OAuth flow, design backend routes for API interaction, validate responses, and handle error
+          conditions in a real application context.
+        </p>
+      </div>
+
+      <div class="project">
+        <h3>QA Automation Specs (Playwright)</h3>
+        <p>
+          A growing automation suite written in Playwright, focused on testing realistic user flows
+          across both Calendly-style applications and the Practice Software Testing website.
+        </p>
+
+        <ul>
+          <li>Authentication flows (login, logout, error handling)</li>
+          <li>Regression coverage using stable selectors and test IDs</li>
+          <li>API-assisted test setup and validation</li>
+          <li>Exploratory scenarios based on real user behavior</li>
+          <li>Structured test organization by application and feature area</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== TOOLBOX ===== -->
+    <section id="toolbox" class="section section--compact">
+      <h2>Toolbox</h2>
+      <p>
+        Playwright · Cypress · JavaScript · Node.js · OAuth 2.0 · REST APIs · CI/CD · Debugging ·
+        Browser DevTools
+      </p>
+    </section>
+
+    <footer class="footer">
+      <p>© Austin Smith — Built as a living technical portfolio</p>
+    </footer>
   </body>
 </html>
