@@ -277,7 +277,7 @@ fastify.post("/create-webhook-subscription", async (req, reply) => {
 /* --------------------------------------------------
    Start Server
 -------------------------------------------------- */
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 5000;
 fastify.listen({ port: PORT, host: "0.0.0.0" }, (err, address) => {
   if (err) {
     console.error(err);
